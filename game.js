@@ -9,28 +9,49 @@ document.querySelectorAll("[data-gender]").forEach((button) => {
 });
 function updateLook() {
   const name = $("nickname").value.trim().slice(0, 16) || "Your character";
-  const hair = $("hair").value;
-  const top = $("top").value;
-  const bottom = $("bottom").value;
-  const accessory = $("accessory").value;
+  const ids = ["hair","top","bottom","shoes","accessory","hairColor","skinTone"];
+  const look = {name,gender};
+  ids.forEach(id => look[id] = $(id).value);
   $("avatarName").textContent = name;
-  $("avatarHair").title = hair;
-  $("avatarTop").textContent = top.toUpperCase();
-  $("avatarBottom").title = bottom;
-  $("avatarAccessory").textContent = accessory === "None" ? "" : accessory === "Headphones" ? "♫" : accessory === "Cap" ? "⌃" : "✦";
-  $("lookNote").textContent = name + " · " + hair + " hair · " + top + " · " + bottom + " · " + accessory;
-  localStorage.setItem("dollie-look", JSON.stringify({name, gender, hair, top, bottom, accessory}));
+  $("avatarHair").title = look.hair;
+  $("avatarHair").style.backgroundColor = look.hairColor;
+  document.querySelector(".face").style.backgroundColor = look.skinTone;
+  document.querySelector(".neck").style.backgroundColor = look.skinTone;
+  $("avatarTop").textContent = look.top.toUpperCase();
+  $("avatarBottom").title = look.bottom;
+  $("avatarShoes").title = look.shoes;
+  const icons = {"Star clips":"✦","Headphones":"♫","Cap":"⌃","Bow":"🎀","Round glasses":"◎","None":""};
+  $("avatarAccessory").textContent = icons[look.accessory] ?? "✦";
+  const note = [name,look.hair+" hair",look.top,look.bottom,look.shoes,look.accessory].filter(Boolean).join(" · ");
+  $("lookNote").textContent = note;
+  document.getElementById("avatar").style.setProperty("--top-color", ({
+    "Star shirt":"#d77eae","Hoodie":"#8c78c5","Classic tee":"#63a8a1","Jacket":"#d18c57",
+    "Bow blouse":"#e68caf","Varsity sweater":"#668bb9","Denim jacket":"#547eae"
+  })[look.top] || "#d77eae");
+  document.getElementById("avatar").style.setProperty("--bottom-color", ({
+    "Wide-leg trousers":"#403a67","Skirt":"#9a557e","Jeans":"#344f79","Shorts":"#527b69",
+    "Overalls":"#4d7193","Pleated skirt":"#725184"
+  })[look.bottom] || "#403a67");
+  localStorage.setItem("dollie-look", JSON.stringify(look));
 }
 $("saveLook").addEventListener("click", updateLook);
-["nickname","hair","top","bottom","accessory"].forEach((id) => $(id).addEventListener("change", updateLook));
+["nickname","hair","top","bottom","shoes","accessory","hairColor","skinTone"].forEach(id => $(id).addEventListener("change", updateLook));
+$("randomLook").addEventListener("click", () => {
+  ["hair","top","bottom","shoes","accessory","hairColor","skinTone"].forEach(id => {
+    const select=$(id);select.selectedIndex=Math.floor(Math.random()*select.options.length);
+  });
+  updateLook();
+});
 try {
   const saved = JSON.parse(localStorage.getItem("dollie-look") || "null");
   if (saved) {
     $("nickname").value = saved.name === "Your character" ? "" : saved.name;
     gender = saved.gender || "girl";
-    document.querySelectorAll("[data-gender]").forEach((b) => b.classList.toggle("selected", b.dataset.gender === gender));
+    document.querySelectorAll("[data-gender]").forEach(b => b.classList.toggle("selected", b.dataset.gender === gender));
     $("avatar").className = "avatar " + gender;
-    ["hair","top","bottom","accessory"].forEach((id) => { if (saved[id]) $(id).value = saved[id]; });
+    ["hair","top","bottom","shoes","accessory","hairColor","skinTone"].forEach(id => {
+      if (saved[id]) $(id).value = saved[id];
+    });
     updateLook();
   }
 } catch (_) {}
