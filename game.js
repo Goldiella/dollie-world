@@ -102,6 +102,11 @@ document.querySelectorAll("[data-room]").forEach((button) => {
       option.textContent = choice;
       option.addEventListener("click", () => {
         $("activityFeedback").textContent = room.replies[index];
+        const roomId=button.dataset.room;
+        if(!roomRewards.includes(roomId)){
+          roomRewards.push(roomId);localStorage.setItem("dollie-room-rewards",JSON.stringify(roomRewards));
+          dollieCoins+=15;updateCoinDisplay();$("shopMessage").textContent="You earned 15 Dollie coins for exploring!";
+        }
         $("activityChoices").querySelectorAll("button").forEach((item) => item.classList.toggle("selected", item === option));
       });
       $("activityChoices").append(option);
@@ -166,3 +171,51 @@ presetMessages.forEach(message=>{const button=document.createElement("button");b
   localChats[selectedFriend]=localChats[selectedFriend]||[];localChats[selectedFriend].push(message);saveSocial();renderChat();
 });safeMessages.append(button);});
 renderSocial();renderChat();
+
+// Local wardrobe shop: cosmetic unlocks use pretend coins, never real payments.
+const shopCatalog = [
+  {id:"pastel-hoodie",name:"Pastel Cloud Hoodie",type:"top",value:"Pastel Cloud Hoodie",price:35,icon:"☁",description:"A soft pastel hoodie for a cosy look."},
+  {id:"moon-skirt",name:"Moonbeam Skirt",type:"bottom",value:"Moonbeam Skirt",price:30,icon:"☾",description:"A dreamy skirt with a little starlight."},
+  {id:"sparkle-boots",name:"Starlight Boots",type:"shoes",value:"Starlight Boots",price:40,icon:"✧",description:"A shiny finishing touch for your outfit."},
+  {id:"heart-bag",name:"Heart Bag",type:"accessory",value:"Heart Bag",price:25,icon:"♡",description:"A tiny heart-themed accessory."},
+  {id:"royal-jacket",name:"Royal Night Jacket",type:"top",value:"Royal Night Jacket",price:55,icon:"♛",description:"A special jacket for a night out."},
+  {id:"flower-crown",name:"Flower Crown",type:"accessory",value:"Flower Crown",price:35,icon:"❀",description:"A sweet flower crown for your doll."}
+];
+let dollieCoins = Number(localStorage.getItem("dollie-coins"));
+if(!Number.isFinite(dollieCoins)||dollieCoins<0)dollieCoins=100;
+let ownedShopItems = JSON.parse(localStorage.getItem("dollie-owned-items")||"[]");
+let roomRewards = JSON.parse(localStorage.getItem("dollie-room-rewards")||"[]");
+function updateCoinDisplay(){
+  $("coinBalance").textContent=dollieCoins;
+  localStorage.setItem("dollie-coins",String(dollieCoins));
+}
+function renderShop(){
+  const container=$("shopItems");container.replaceChildren();
+  shopCatalog.forEach(item=>{
+    const owned=ownedShopItems.includes(item.id);
+    const card=document.createElement("article");card.className="shop-item";
+    const art=document.createElement("div");art.className="shop-item-art";art.textContent=item.icon;
+    const title=document.createElement("h3");title.textContent=item.name;
+    const desc=document.createElement("p");desc.textContent=item.description;
+    const price=document.createElement("div");price.className="shop-price";price.textContent=owned?"Unlocked":"✦ "+item.price+" coins";
+    const action=document.createElement("button");action.type="button";action.className="shop-buy";action.textContent=owned?"Unlocked ✓":"Unlock item";
+    action.disabled=owned;
+    action.addEventListener("click",()=>{
+      if(ownedShopItems.includes(item.id))return;
+      if(dollieCoins<item.price){$("shopMessage").textContent="Not quite enough coins yet. Try a room activity to earn more!";return;}
+      dollieCoins-=item.price;ownedShopItems.push(item.id);
+      localStorage.setItem("dollie-owned-items",JSON.stringify(ownedShopItems));
+      addShopOption(item);updateCoinDisplay();renderShop();
+      $("shopMessage").textContent=item.name+" unlocked! Choose it in your dressing room.";
+    });
+    card.append(art,title,desc,price,action);container.append(card);
+  });
+}
+function addShopOption(item){
+  const select=$(item.type);
+  if(!Array.from(select.options).some(option=>option.value===item.value)){
+    const option=document.createElement("option");option.value=item.value;option.textContent=item.value;select.append(option);
+  }
+}
+shopCatalog.filter(item=>ownedShopItems.includes(item.id)).forEach(addShopOption);
+updateCoinDisplay();renderShop();
