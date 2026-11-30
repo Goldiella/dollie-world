@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Enter Dollie World, a cute little dress-up world.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Dollie World</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Dollie World home">DOLLIE <span>WORLD</span></a>
+    <button id="musicButton" class="ghost" type="button">♫ Music: Off</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR LITTLE ONLINE ESCAPE</p>
+      <h1>Welcome to <span>Dollie World</span></h1>
+      <p class="intro">Make a character, try on cute looks and explore your own little world.</p>
+    </section>
+    <section class="game-grid">
+      <aside class="panel setup">
+        <h2>Make your doll</h2>
+        <label for="nickname">Nickname</label>
+        <input id="nickname" maxlength="16" placeholder="Choose a nickname" autocomplete="nickname">
+        <p class="field-title">Choose your character</p>
+        <div class="choices">
+          <button class="choice selected" data-gender="girl" type="button">Girl</button>
+          <button class="choice" data-gender="boy" type="button">Boy</button>
+        </div>
+        <label for="hair">Hair style</label>
+        <select id="hair"><option>Wavy</option><option>Curly</option><option>Braids</option><option>Short</option></select>
+        <label for="top">Top</label>
+        <select id="top"><option>Star shirt</option><option>Hoodie</option><option>Classic tee</option><option>Jacket</option></select>
+        <label for="bottom">Bottom</label>
+        <select id="bottom"><option>Wide-leg trousers</option><option>Skirt</option><option>Jeans</option><option>Shorts</option></select>
+        <label for="accessory">Accessory</label>
+        <select id="accessory"><option>Star clips</option><option>Headphones</option><option>Cap</option><option>None</option></select>
+        <button id="saveLook" class="primary" type="button">Save my look</button>
+      </aside>
+      <section class="panel preview">
+        <div class="preview-head"><span class="live-dot"></span> YOUR DRESSING ROOM <span class="room-tag">ROOM 01</span></div>
+        <div class="stage">
+          <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+          <div id="avatar" class="avatar girl">
+            <div class="hair-shape" id="avatarHair"></div>
+            <div class="face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
+            <div class="neck"></div><div class="body" id="avatarTop">STAR SHIRT</div>
+            <div class="legs" id="avatarBottom"><i></i><i></i></div>
+            <div class="accessory" id="avatarAccessory">✦</div>
+          </div>
+          <p id="avatarName" class="avatar-name">Your character</p>
+        </div>
+        <div class="look-note" id="lookNote">Your new look will appear here.</div>
+      </section>
+    </section>
+    <section class="rooms">
+      <div class="section-heading"><div><p class="eyebrow">PICK A PLACE</p><h2>Explore the world</h2></div><span class="coming">MORE PLACES COMING</span></div>
+      <div class="room-cards">
+        <article class="room-card"><div class="room-art mall">✧</div><h3>Star Mall</h3><p>Imagine your next outfit.</p></article>
+        <article class="room-card"><div class="room-art home">⌂</div><h3>Dream Homes</h3><p>A cosy place of your own.</p></article>
+        <article class="room-card"><div class="room-art party">♫</div><h3>Moonlight Party</h3><p>Dance beneath the stars.</p></article>
+      </div>
+    </section>
+    <p class="notice">Preview version: your character and choices stay in this browser. Online friends, live chat and shared rooms are not active yet.</p>
+  </main>
+  <footer>© <span id="year"></span> Dollie World · Made for imagination</footer>
+  <script src="game.js"></script>
+</body>
+</html>
