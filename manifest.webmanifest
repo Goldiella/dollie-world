@@ -1,0 +1,9 @@
+{
+  "name": "Dollie World",
+  "short_name": "Dollie",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "description": "A cute little dress-up world."
+}
