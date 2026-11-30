@@ -69,7 +69,7 @@
 
 
 /* Dollie World walk-around dressing room */
-.stage{touch-action:pan-y}
+.stage{touch-action:none;user-select:none}
 .avatar{position:absolute;left:calc(50% - 75px);top:42px;margin:0;transform:translate(var(--move-x,0px),var(--move-y,0px));transition:transform .08s linear;cursor:grab;touch-action:none;user-select:none}
 .avatar.dragging{cursor:grabbing;transition:none}
 .avatar-name{position:absolute;bottom:7px;left:0;right:0;text-align:center}
@@ -83,3 +83,10 @@
 .move-pad button{width:32px;height:29px;border:1px solid #65475e;background:#2a2030;color:#ffe1f1;border-radius:8px;touch-action:manipulation}
 .move-pad button:active{background:#754b6b}
 @media(max-width:700px){.stage{height:410px}.world-station{font-size:.65rem;padding:7px 8px}.station-hair{left:7px}.station-clothes{left:7px}.station-bottom,.station-shoes,.station-accessories{right:7px}.movement-bar{align-items:flex-start;flex-direction:column}.move-pad{align-self:center}}
+
+/* Keep the walking doll clearly above the floor and easy to drag */
+.stage{position:relative}
+.avatar{z-index:3;will-change:transform}
+.avatar.dragging{filter:drop-shadow(0 8px 12px #0008)}
+.move-pad button{min-width:38px;min-height:36px;font-size:1rem}
+.world-station{touch-action:manipulation}
