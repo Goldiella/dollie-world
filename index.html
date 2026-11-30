@@ -59,12 +59,16 @@
     <section class="rooms">
       <div class="section-heading"><div><p class="eyebrow">PICK A PLACE</p><h2>Explore the world</h2></div><span class="coming">MORE PLACES COMING</span></div>
       <div class="room-cards">
-        <article class="room-card"><div class="room-art mall">✧</div><h3>Star Mall</h3><p>Imagine your next outfit.</p></article>
-        <article class="room-card"><div class="room-art home">⌂</div><h3>Dream Homes</h3><p>A cosy place of your own.</p></article>
-        <article class="room-card"><div class="room-art party">♫</div><h3>Moonlight Party</h3><p>Dance beneath the stars.</p></article>
+        <article class="room-card"><div class="room-art mall">✧</div><h3>Star Mall</h3><p>Imagine your next outfit.</p><button class="room-enter" data-room="mall" type="button">Enter room</button></article>
+        <article class="room-card"><div class="room-art home">⌂</div><h3>Dream Homes</h3><p>A cosy place of your own.</p><button class="room-enter" data-room="home" type="button">Enter room</button></article>
+        <article class="room-card"><div class="room-art party">♫</div><h3>Moonlight Party</h3><p>Dance beneath the stars.</p><button class="room-enter" data-room="party" type="button">Enter room</button></article>
       </div>
     </section>
-    <p class="notice">Preview version: your character and choices stay in this browser. Online friends, live chat and shared rooms are not active yet.</p>
+    <section id="roomExperience" class="room-experience" hidden aria-live="polite">
+      <div class="room-experience-head"><div><p class="eyebrow">YOU MADE IT</p><h2 id="roomTitle">Welcome!</h2><p id="roomDescription"></p></div><button id="leaveRoom" class="ghost" type="button">← Back to world</button></div>
+      <div class="room-activity"><div id="roomScene" class="room-scene">✧</div><div class="room-actions"><h3 id="activityTitle">Try something fun</h3><p id="activityPrompt">Choose an activity to get started.</p><div id="activityChoices" class="activity-choices"></div><p id="activityFeedback" class="activity-feedback" aria-live="polite">Your room adventure starts here!</p></div></div>
+    </section>
+    <p class="notice">This version has playable room activities on this device. Online friends and live chat are not active yet.</p>
   </main>
   <footer>© <span id="year"></span> Dollie World · Made for imagination</footer>
   <script src="game.js"></script>
