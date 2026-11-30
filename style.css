@@ -66,3 +66,20 @@
 .shop-footnote{font-size:.74rem;line-height:1.5;color:var(--muted);margin-top:14px}
 @media(max-width:700px){.shop-items{grid-template-columns:1fr 1fr}.shop-toolbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.shop-items{grid-template-columns:1fr}}
+
+
+/* Dollie World walk-around dressing room */
+.stage{touch-action:pan-y}
+.avatar{position:absolute;left:calc(50% - 75px);top:42px;margin:0;transform:translate(var(--move-x,0px),var(--move-y,0px));transition:transform .08s linear;cursor:grab;touch-action:none;user-select:none}
+.avatar.dragging{cursor:grabbing;transition:none}
+.avatar-name{position:absolute;bottom:7px;left:0;right:0;text-align:center}
+.world-station{position:absolute;z-index:5;border:1px solid #f2a6d2aa;background:#211827eF;color:#ffe1f1;border-radius:12px;padding:8px 10px;font-size:.72rem;font-weight:800;cursor:pointer;box-shadow:0 5px 20px #0005}
+.world-station:hover,.world-station:focus-visible{background:#57334e;outline:2px solid #f2a6d2}
+.station-hair{left:12px;top:18px}.station-clothes{left:12px;top:68px}.station-bottom{right:12px;top:18px}.station-shoes{right:12px;top:68px}.station-accessories{right:12px;top:118px}
+.movement-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#100f17}
+.movement-help{display:grid;gap:5px}.movement-help strong{font-size:.82rem;color:#f8d9ec}.movement-help span{font-size:.7rem;color:var(--muted);line-height:1.4}
+.move-pad{display:grid;gap:4px;justify-items:center;flex-shrink:0}
+.move-pad>div{display:flex;gap:4px}
+.move-pad button{width:32px;height:29px;border:1px solid #65475e;background:#2a2030;color:#ffe1f1;border-radius:8px;touch-action:manipulation}
+.move-pad button:active{background:#754b6b}
+@media(max-width:700px){.stage{height:410px}.world-station{font-size:.65rem;padding:7px 8px}.station-hair{left:7px}.station-clothes{left:7px}.station-bottom,.station-shoes,.station-accessories{right:7px}.movement-bar{align-items:flex-start;flex-direction:column}.move-pad{align-self:center}}
