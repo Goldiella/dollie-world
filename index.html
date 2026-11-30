@@ -36,8 +36,19 @@
         <select id="top"><option>Star shirt</option><option>Hoodie</option><option>Classic tee</option><option>Jacket</option></select>
         <label for="bottom">Bottom</label>
         <select id="bottom"><option>Wide-leg trousers</option><option>Skirt</option><option>Jeans</option><option>Shorts</option></select>
+        <label for="hairColor">Hair colour</label>
+        <select id="hairColor"><option value="#392333">Espresso</option><option value="#1c1a20">Midnight</option><option value="#9b6038">Chestnut</option><option value="#d9a65d">Honey blonde</option><option value="#a45b9a">Lilac</option><option value="#d86f91">Rose pink</option></select>
+        <label for="skinTone">Skin tone</label>
+        <select id="skinTone"><option value="#f0c5a6">Peach</option><option value="#d99c78">Warm beige</option><option value="#bd805f" selected>Caramel</option><option value="#935b43">Cocoa</option><option value="#633d31">Deep brown</option></select>
+        <label for="top">Top</label>
+        <select id="top"><option>Star shirt</option><option>Hoodie</option><option>Classic tee</option><option>Jacket</option><option>Bow blouse</option><option>Varsity sweater</option><option>Denim jacket</option></select>
+        <label for="bottom">Bottom</label>
+        <select id="bottom"><option>Wide-leg trousers</option><option>Skirt</option><option>Jeans</option><option>Shorts</option><option>Overalls</option><option>Pleated skirt</option></select>
+        <label for="shoes">Shoes</label>
+        <select id="shoes"><option>Sneakers</option><option>Boots</option><option>Mary Janes</option><option>High-tops</option><option>Slides</option></select>
         <label for="accessory">Accessory</label>
-        <select id="accessory"><option>Star clips</option><option>Headphones</option><option>Cap</option><option>None</option></select>
+        <select id="accessory"><option>Star clips</option><option>Headphones</option><option>Cap</option><option>Bow</option><option>Round glasses</option><option>None</option></select>
+        <button id="randomLook" class="ghost random-look" type="button">Surprise me ✨</button>
         <button id="saveLook" class="primary" type="button">Save my look</button>
       </aside>
       <section class="panel preview">
@@ -49,6 +60,7 @@
             <div class="face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
             <div class="neck"></div><div class="body" id="avatarTop">STAR SHIRT</div>
             <div class="legs" id="avatarBottom"><i></i><i></i></div>
+            <div class="shoes" id="avatarShoes"><i></i><i></i></div>
             <div class="accessory" id="avatarAccessory">✦</div>
           </div>
           <p id="avatarName" class="avatar-name">Your character</p>
