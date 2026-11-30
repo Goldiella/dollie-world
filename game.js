@@ -56,3 +56,40 @@ $("musicButton").addEventListener("click", async () => {
   }
 });
 $("year").textContent = new Date().getFullYear();
+
+// Playable room previews: activities run locally in this browser.
+const roomData = {
+  mall: { title: "Star Mall", description: "Welcome to the mall! Pick a mini challenge and show off your style.", symbol: "✧", activity: "Mall mini-challenge", prompt: "What should your doll look for today?", choices: ["A sparkling outfit", "A cosy hoodie", "A pair of cool shoes"], replies: ["Sparkle alert! Your doll found a dazzling look.", "Cosy and cute. A perfect shopping choice!", "Fresh shoes, fresh style. Nice pick!"] },
+  home: { title: "Dream Homes", description: "Your cosy corner is ready. Choose how to spend a relaxing afternoon.", symbol: "⌂", activity: "At-home activity", prompt: "What are you doing at home?", choices: ["Decorate my room", "Read a good book", "Have a snack break"], replies: ["Your room is getting a dreamy makeover!", "A quiet reading moment. Lovely choice.", "Snack break unlocked. Every home needs one!"] },
+  party: { title: "Moonlight Party", description: "The stars are out and the music is playing. Choose your party vibe!", symbol: "♫", activity: "Party time", prompt: "Pick your party mood:", choices: ["Dance time", "Photo booth", "Make a playlist"], replies: ["Dance floor energy! Your doll is having fun.", "Pose, sparkle, snap! Photo booth moment.", "DJ mode activated. Great playlist choice!"] }
+};
+document.querySelectorAll("[data-room]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const room = roomData[button.dataset.room];
+    if (!room) return;
+    $("roomTitle").textContent = room.title;
+    $("roomDescription").textContent = room.description;
+    $("roomScene").textContent = room.symbol;
+    $("activityTitle").textContent = room.activity;
+    $("activityPrompt").textContent = room.prompt;
+    $("activityFeedback").textContent = "Your room adventure starts here!";
+    $("activityChoices").replaceChildren();
+    room.choices.forEach((choice, index) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "activity-choice";
+      option.textContent = choice;
+      option.addEventListener("click", () => {
+        $("activityFeedback").textContent = room.replies[index];
+        $("activityChoices").querySelectorAll("button").forEach((item) => item.classList.toggle("selected", item === option));
+      });
+      $("activityChoices").append(option);
+    });
+    $("roomExperience").hidden = false;
+    $("roomExperience").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+$("leaveRoom").addEventListener("click", () => {
+  $("roomExperience").hidden = true;
+  document.querySelector(".rooms").scrollIntoView({behavior:"smooth", block:"start"});
+});
