@@ -181,7 +181,8 @@ const shopCatalog = [
   {id:"royal-jacket",name:"Royal Night Jacket",type:"top",value:"Royal Night Jacket",price:55,icon:"♛",description:"A special jacket for a night out."},
   {id:"flower-crown",name:"Flower Crown",type:"accessory",value:"Flower Crown",price:35,icon:"❀",description:"A sweet flower crown for your doll."}
 ];
-let dollieCoins = Number(localStorage.getItem("dollie-coins"));
+const savedCoinBalance=localStorage.getItem("dollie-coins");
+let dollieCoins = savedCoinBalance===null ? 100 : Number(savedCoinBalance);
 if(!Number.isFinite(dollieCoins)||dollieCoins<0)dollieCoins=100;
 let ownedShopItems = JSON.parse(localStorage.getItem("dollie-owned-items")||"[]");
 let roomRewards = JSON.parse(localStorage.getItem("dollie-room-rewards")||"[]");
