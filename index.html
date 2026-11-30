@@ -68,7 +68,16 @@
       <div class="room-experience-head"><div><p class="eyebrow">YOU MADE IT</p><h2 id="roomTitle">Welcome!</h2><p id="roomDescription"></p></div><button id="leaveRoom" class="ghost" type="button">← Back to world</button></div>
       <div class="room-activity"><div id="roomScene" class="room-scene">✧</div><div class="room-actions"><h3 id="activityTitle">Try something fun</h3><p id="activityPrompt">Choose an activity to get started.</p><div id="activityChoices" class="activity-choices"></div><p id="activityFeedback" class="activity-feedback" aria-live="polite">Your room adventure starts here!</p></div></div>
     </section>
-    <p class="notice">This version has playable room activities on this device. Online friends and live chat are not active yet.</p>
+    <section class="social-area" id="socialArea">
+      <div class="section-heading"><div><p class="eyebrow">KINDNESS LIVES HERE</p><h2>Friends corner</h2></div><span class="coming">LOCAL DEMO</span></div>
+      <div class="social-grid">
+        <div class="social-card"><h3>Find a friend</h3><p>Try a friendly sample profile. These are demo characters, not real players.</p><div id="suggestedFriends" class="suggested-friends"></div></div>
+        <div class="social-card"><h3>Your friends</h3><div id="friendList" class="friend-list"><p class="empty-state">No friends added yet. Try a sample profile!</p></div></div>
+        <div class="social-card chat-card"><h3>Kind chat</h3><p id="chatWith">Choose a demo friend to see the safe chat preview.</p><div id="chatLog" class="chat-log" aria-live="polite"><p class="empty-state">Your chat preview will appear here.</p></div><p class="field-title">Choose a friendly message</p><div id="safeMessages" class="safe-messages"></div><p id="chatNotice" class="chat-notice">Only preset messages are available in this demo. No messages are sent to other people.</p></div>
+      </div>
+      <div class="safety-note"><strong>Safety first:</strong> Never share your real name, phone number, home address, school, passwords or live location. You can remove or block demo profiles here.</div>
+    </section>
+    <p class="notice">Rooms and social previews work on this device only. Real online friends, shared chat and multiplayer rooms need a secure server and moderation before launch.</p>
   </main>
   <footer>© <span id="year"></span> Dollie World · Made for imagination</footer>
   <script src="game.js"></script>
