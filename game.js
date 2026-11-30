@@ -227,12 +227,12 @@ updateCoinDisplay();renderShop();
   const stage = $("avatar")?.closest(".stage");
   const avatar = $("avatar");
   if (!stage || !avatar) return;
-  let moveX = 0, moveY = 35, dragging = false, pointerStart = null;
+  let moveX = 0, moveY = 18, dragging = false, pointerStart = null;
   const clamp = () => {
     const maxX = Math.max(0, stage.clientWidth / 2 - 82);
-    const maxY = Math.max(0, stage.clientHeight - 330);
+    const maxY = Math.max(35, stage.clientHeight - 300);
     moveX = Math.max(-maxX, Math.min(maxX, moveX));
-    moveY = Math.max(0, Math.min(maxY, moveY));
+    moveY = Math.max(-35, Math.min(maxY, moveY));
     avatar.style.setProperty("--move-x", moveX + "px");
     avatar.style.setProperty("--move-y", moveY + "px");
   };
@@ -256,7 +256,8 @@ updateCoinDisplay();renderShop();
   const directions = {w:[0,-16],arrowup:[0,-16],s:[0,16],arrowdown:[0,16],a:[-16,0],arrowleft:[-16,0],d:[16,0],arrowright:[16,0]};
   window.addEventListener("keydown", event => {
     const tag = event.target?.tagName?.toLowerCase();
-    if (["input","select","textarea","button"].includes(tag)) return;
+    // Keep movement active even when a movement button was clicked last.
+    if (["input","select","textarea"].includes(tag) || event.target?.isContentEditable) return;
     const key = event.key.toLowerCase();
     if (directions[key]) { event.preventDefault(); move(...directions[key]); }
     if (key === "e") {
