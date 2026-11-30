@@ -121,10 +121,11 @@ function renderSocial(){
   friendIds.filter(id=>!blockedIds.includes(id)).forEach(id=>{
     const p=demoProfiles.find(x=>x.id===id);if(!p)return;
     const row=document.createElement("div");row.className="friend-row";
-    row.innerHTML='<span class="friend-avatar"></span><span class="friend-info"><strong></strong><small>Sample friend</small></span><button class="small-action open-chat" type="button">Chat</button><button class="small-action remove-friend" type="button">Remove</button>';
+    row.innerHTML='<span class="friend-avatar"></span><span class="friend-info"><strong></strong><small>Sample friend</small></span><button class="small-action open-chat" type="button">Chat</button><button class="small-action remove-friend" type="button">Remove</button><button class="small-action block-friend" type="button">Block</button>';
     row.querySelector(".friend-avatar").textContent=p.icon;row.querySelector("strong").textContent=p.name;
     row.querySelector(".open-chat").addEventListener("click",()=>selectDemoFriend(id));
     row.querySelector(".remove-friend").addEventListener("click",()=>{friendIds=friendIds.filter(x=>x!==id);if(selectedFriend===id)selectedFriend=null;saveSocial();renderSocial();renderChat();});
+    row.querySelector(".block-friend").addEventListener("click",()=>{blockedIds.push(id);friendIds=friendIds.filter(x=>x!==id);if(selectedFriend===id)selectedFriend=null;saveSocial();renderSocial();renderChat();});
     list.append(row);
   });
   if(!list.children.length){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="No friends yet. Add a sample profile above.";list.append(empty);}
