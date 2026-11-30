@@ -93,3 +93,54 @@ $("leaveRoom").addEventListener("click", () => {
   $("roomExperience").hidden = true;
   document.querySelector(".rooms").scrollIntoView({behavior:"smooth", block:"start"});
 });
+
+
+// Safe social feature preview. Demo profiles and preset messages stay on this device.
+const demoProfiles = [
+  {id:"luna",name:"LunaStar",tag:"Loves stargazing",icon:"☾"},
+  {id:"berry",name:"BerryPop",tag:"Outfit designer",icon:"♡"},
+  {id:"nova",name:"NovaSkies",tag:"Music fan",icon:"✦"}
+];
+const presetMessages = ["Hi! Want to explore a room?","Your outfit looks lovely!","Let's try the Star Mall!","That was fun. See you later!","Would you like to play a mini-challenge?","Thanks for being kind!"];
+let friendIds = JSON.parse(localStorage.getItem("dollie-friends") || "[]");
+let blockedIds = JSON.parse(localStorage.getItem("dollie-blocked") || "[]");
+let selectedFriend = null;
+let localChats = JSON.parse(localStorage.getItem("dollie-demo-chats") || "{}");
+function saveSocial(){localStorage.setItem("dollie-friends",JSON.stringify(friendIds));localStorage.setItem("dollie-blocked",JSON.stringify(blockedIds));localStorage.setItem("dollie-demo-chats",JSON.stringify(localChats));}
+function renderSocial(){
+  const suggestions=$("suggestedFriends"), list=$("friendList");
+  suggestions.replaceChildren();list.replaceChildren();
+  demoProfiles.filter(p=>!friendIds.includes(p.id)&&!blockedIds.includes(p.id)).forEach(p=>{
+    const row=document.createElement("div");row.className="friend-row";
+    row.innerHTML='<span class="friend-avatar"></span><span class="friend-info"><strong></strong><small></small></span><button class="small-action" type="button">Add</button>';
+    row.querySelector(".friend-avatar").textContent=p.icon;row.querySelector("strong").textContent=p.name;row.querySelector("small").textContent=p.tag;
+    row.querySelector("button").addEventListener("click",()=>{friendIds.push(p.id);saveSocial();renderSocial();});
+    suggestions.append(row);
+  });
+  if(!suggestions.children.length){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="You've added all the sample profiles!";suggestions.append(empty);}
+  friendIds.filter(id=>!blockedIds.includes(id)).forEach(id=>{
+    const p=demoProfiles.find(x=>x.id===id);if(!p)return;
+    const row=document.createElement("div");row.className="friend-row";
+    row.innerHTML='<span class="friend-avatar"></span><span class="friend-info"><strong></strong><small>Sample friend</small></span><button class="small-action open-chat" type="button">Chat</button><button class="small-action remove-friend" type="button">Remove</button>';
+    row.querySelector(".friend-avatar").textContent=p.icon;row.querySelector("strong").textContent=p.name;
+    row.querySelector(".open-chat").addEventListener("click",()=>selectDemoFriend(id));
+    row.querySelector(".remove-friend").addEventListener("click",()=>{friendIds=friendIds.filter(x=>x!==id);if(selectedFriend===id)selectedFriend=null;saveSocial();renderSocial();renderChat();});
+    list.append(row);
+  });
+  if(!list.children.length){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="No friends yet. Add a sample profile above.";list.append(empty);}
+}
+function selectDemoFriend(id){selectedFriend=id;const p=demoProfiles.find(x=>x.id===id);$("chatWith").textContent="Chat preview with "+p.name;$("chatNotice").textContent="Demo only: your preset messages stay on this device and are not delivered to anyone.";renderChat();}
+function renderChat(){
+  const log=$("chatLog");log.replaceChildren();
+  if(!selectedFriend||!friendIds.includes(selectedFriend)||blockedIds.includes(selectedFriend)){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="Choose one of your sample friends to preview the chat.";log.append(empty);return;}
+  const messages=localChats[selectedFriend]||[];
+  if(!messages.length){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="Say hello with one of the preset messages below.";log.append(empty);}
+  messages.forEach(m=>{const bubble=document.createElement("div");bubble.className="chat-bubble me";bubble.textContent=m;log.append(bubble);});
+  log.scrollTop=log.scrollHeight;
+}
+const safeMessages=$("safeMessages");
+presetMessages.forEach(message=>{const button=document.createElement("button");button.type="button";button.textContent=message;button.addEventListener("click",()=>{
+  if(!selectedFriend||!friendIds.includes(selectedFriend)||blockedIds.includes(selectedFriend)){ $("chatNotice").textContent="Choose a sample friend first.";return;}
+  localChats[selectedFriend]=localChats[selectedFriend]||[];localChats[selectedFriend].push(message);saveSocial();renderChat();
+});safeMessages.append(button);});
+renderSocial();renderChat();
