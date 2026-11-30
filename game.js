@@ -220,3 +220,76 @@ function addShopOption(item){
 }
 shopCatalog.filter(item=>ownedShopItems.includes(item.id)).forEach(addShopOption);
 updateCoinDisplay();renderShop();
+
+
+// Walk-around controls inspired by the simple WASD / drag movement style.
+(() => {
+  const stage = $("avatar")?.closest(".stage");
+  const avatar = $("avatar");
+  if (!stage || !avatar) return;
+  let moveX = 0, moveY = 35, dragging = false, pointerStart = null;
+  const clamp = () => {
+    const maxX = Math.max(0, stage.clientWidth / 2 - 82);
+    const maxY = Math.max(0, stage.clientHeight - 330);
+    moveX = Math.max(-maxX, Math.min(maxX, moveX));
+    moveY = Math.max(0, Math.min(maxY, moveY));
+    avatar.style.setProperty("--move-x", moveX + "px");
+    avatar.style.setProperty("--move-y", moveY + "px");
+  };
+  const move = (dx, dy) => { moveX += dx; moveY += dy; clamp(); };
+  const stationSelect = {hair:"hair",top:"top",bottom:"bottom",shoes:"shoes",accessory:"accessory"};
+  function visitStation(type) {
+    const select = $(stationSelect[type]);
+    if (!select) return;
+    const station = stage.querySelector('[data-station="'+type+'"]');
+    const r = station.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    const targetX = r.left - sr.left + r.width/2 - stage.clientWidth/2;
+    const targetY = r.top - sr.top + r.height/2 - 175;
+    moveX = targetX; moveY = targetY; clamp();
+    select.focus({preventScroll:true});
+    $("lookNote").textContent = "At the " + type + " station — choose an option to change your look!";
+    select.click();
+  }
+  stage.querySelectorAll("[data-station]").forEach(button => {
+    button.addEventListener("click", () => visitStation(button.dataset.station));
+  });
+  const directions = {w:[0,-16],arrowup:[0,-16],s:[0,16],arrowdown:[0,16],a:[-16,0],arrowleft:[-16,0],d:[16,0],arrowright:[16,0]};
+  window.addEventListener("keydown", event => {
+    const tag = event.target?.tagName?.toLowerCase();
+    if (["input","select","textarea","button"].includes(tag)) return;
+    const key = event.key.toLowerCase();
+    if (directions[key]) { event.preventDefault(); move(...directions[key]); }
+    if (key === "e") {
+      const stations = [...stage.querySelectorAll("[data-station]")];
+      if (stations.length) {
+        const nearest = stations.map(b => {
+          const r=b.getBoundingClientRect(), s=stage.getBoundingClientRect();
+          const x=r.left-s.left+r.width/2-stage.clientWidth/2;
+          const y=r.top-s.top+r.height/2-175;
+          return {type:b.dataset.station,d:Math.hypot(x-moveX,y-moveY)};
+        }).sort((a,b)=>a.d-b.d)[0];
+        visitStation(nearest.type);
+      }
+    }
+  });
+  stage.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+    dragging = true; pointerStart = {x:event.clientX,y:event.clientY};
+    avatar.classList.add("dragging");
+    try { stage.setPointerCapture(event.pointerId); } catch (_) {}
+  });
+  stage.addEventListener("pointermove", event => {
+    if (!dragging || !pointerStart) return;
+    move(event.clientX-pointerStart.x,event.clientY-pointerStart.y);
+    pointerStart={x:event.clientX,y:event.clientY};
+  });
+  const stopDrag = () => { dragging=false;pointerStart=null;avatar.classList.remove("dragging"); };
+  stage.addEventListener("pointerup",stopDrag);
+  stage.addEventListener("pointercancel",stopDrag);
+  stage.querySelectorAll("[data-move]").forEach(button => {
+    const delta={up:[0,-18],down:[0,18],left:[-18,0],right:[18,0]}[button.dataset.move];
+    button.addEventListener("click",()=>move(...delta));
+  });
+  window.addEventListener("resize",clamp);
+  clamp();
+})();
